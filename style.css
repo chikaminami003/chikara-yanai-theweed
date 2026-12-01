@@ -659,3 +659,62 @@ section.block .entry-card h2 { font-size: 1.3rem; margin: 0; }
 }
 .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .video-note { margin-top: 12px; }
+
+/* ===== 組織表（私たちについて）===== */
+/* 上に「代表」の箱、そこから線が下りて、横に並んだ部門の箱へつながる形 */
+#organization { scroll-margin-top: 120px; }
+.org { margin-top: 8px; }
+.org-top {
+  width: max-content; max-width: 100%; margin: 0 auto;
+  background: var(--leaf); color: var(--bg);
+  border-radius: var(--radius); padding: 14px 32px; text-align: center;
+}
+.org-label { margin: 0; font-size: 0.8rem; letter-spacing: 0.15em; opacity: .85; }
+.org-name { margin: 2px 0 0; font-family: var(--font-display); font-size: 1.35rem; }
+.org-depts {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  position: relative; padding-top: 48px;
+}
+/* 代表から下りる縦線 */
+.org-depts::before {
+  content: ""; position: absolute; top: 0; left: 50%; height: 24px;
+  border-left: 2px solid var(--line);
+}
+/* 部門をつなぐ横線（左右の箱の真ん中から真ん中まで） */
+.org-depts::after {
+  content: ""; position: absolute; top: 24px; left: 12.5%; right: 12.5%;
+  border-top: 2px solid var(--line);
+}
+.org-dept {
+  position: relative;
+  background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--leaf);
+  border-radius: var(--radius); padding: 16px;
+}
+/* 横線から各部門へ下りる短い線 */
+.org-dept::before {
+  content: ""; position: absolute; top: -29px; left: 50%; height: 24px;
+  border-left: 2px solid var(--line);
+}
+.org-dept h3 { font-size: 1rem; line-height: 1.5; margin: 0 0 10px; color: var(--leaf); }
+.org-head, .org-members li { margin: 0; font-size: 0.92rem; }
+.org-head span {
+  display: inline-block; margin-right: 8px; padding: 1px 8px;
+  border-radius: 999px; background: var(--leaf-soft); color: var(--leaf);
+  font-size: 0.75rem; font-weight: 700;
+}
+.org-head small { color: var(--muted); }
+.org-members { list-style: none; margin: 10px 0 0; padding: 10px 0 0; border-top: 1px dashed var(--line); }
+.org-members li { margin: 4px 0 0; }
+.org-members li::before { content: "メンバー"; display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-size: 0.75rem; }
+
+/* スマホ・タブレット：部門を縦に並べ、左側の線でつなぐ */
+@media (max-width: 800px) {
+  .org-top { margin: 0; }
+  .org-depts { grid-template-columns: 1fr; gap: 12px; padding: 16px 0 0 28px; }
+  .org-depts::before, .org-depts::after { display: none; }
+  /* 左の縦線は各部門が自分の分を描く（最後の部門は真ん中で止める） */
+  .org-dept::after { content: ""; position: absolute; left: -14px; top: -24px; height: calc(100% + 32px); border-left: 2px solid var(--line); }
+  .org-dept:last-child::after { height: calc(50% + 22px); }
+  .org-dept::before { top: 50%; left: -14px; width: 14px; height: 0; border-left: none; border-top: 2px solid var(--line); }
+}
