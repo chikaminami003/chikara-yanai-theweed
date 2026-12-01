@@ -455,6 +455,25 @@ section.block h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: 24px; }
   background: var(--surface);
 }
 
+/* 保有資格（3つのジャンルを横に並べ、スマホでは縦1列） */
+.license-title { font-size: 1.15rem; margin: 28px 0 12px; }
+.license-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+.license-group {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--leaf);
+  border-radius: var(--radius);
+  padding: 14px 18px 16px;
+}
+.license-group h4 { font-family: var(--font-display); color: var(--leaf); font-size: 1rem; margin: 0 0 8px; }
+.license-group ul { margin: 0; padding-left: 1.1em; }
+.license-group li { font-size: 0.9rem; line-height: 1.7; margin: 2px 0; }
+.license-group .tag { margin-left: 6px; background: transparent; color: var(--sun); border: 1px solid var(--sun); }
+
 /* ---------- サークルメンバー募集 ---------- */
 .circle-lead {
   font-family: var(--font-display);
