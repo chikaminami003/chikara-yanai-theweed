@@ -455,7 +455,7 @@ section.block h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: 24px; }
   background: var(--surface);
 }
 
-/* 保有資格（3つのジャンルを横に並べ、スマホでは縦1列） */
+/* 保有資格（ジャンルを横に並べ、画面幅が足りなければ折り返し、スマホでは縦1列） */
 .license-title { font-size: 1.15rem; margin: 28px 0 12px; }
 .license-grid {
   display: grid;
