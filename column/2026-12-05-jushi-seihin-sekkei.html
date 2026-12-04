@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 検索結果やSNSでの見え方を決める部分（タイトル・説明文・キーワード） -->
+  <title>樹脂部品の設計は「金型」から考える。投影面積・抜き勾配・アンダーカットと、量産の不良（ヒケ・ソリ・バリなど）を設計段階で防ぐ方法を図解｜コラム｜the weed</title>
+  <meta name="description" content="樹脂金型（射出成形）で作る製品の設計で大切なことを図でやさしく説明します。投影面積が型締力・成形機の大きさ・コストを決める理由、抜き勾配とアンダーカット、量産で起きる不良（ヒケ・ボイド・ソリ・ショート・バリ・ウェルドライン・フローマーク・銀条・クラックなど）と、製品設計の段階でできる対処法をまとめました。">
+  <meta name="keywords" content="樹脂金型,射出成形,製品設計,投影面積,型締力,抜き勾配,アンダーカット,ヒケ,ボイド,ソリ,ショートショット,バリ,ウェルドライン,フローマーク,銀条,クラック,肉厚,リブ,ゲート位置,the weed">
+  <meta name="author" content="矢内統">
+  <link rel="canonical" href="https://chikaminami003.github.io/chikara-yanai-theweed/column/2026-12-05-jushi-seihin-sekkei.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="樹脂部品の設計は「金型」から考える。投影面積・抜き勾配・アンダーカットと、量産の不良を設計段階で防ぐ方法を図解｜the weed">
+  <meta property="og:description" content="投影面積が型締力・成形機・コストを決める理由、抜き勾配とアンダーカット、ヒケ・ソリ・バリ・ウェルドラインなど量産の不良と、製品設計の段階でできる対処法を図解しました。">
+  <meta property="og:url" content="https://chikaminami003.github.io/chikara-yanai-theweed/column/2026-12-05-jushi-seihin-sekkei.html">
+  <meta property="og:image" content="https://chikaminami003.github.io/chikara-yanai-theweed/images/profile.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Maru+Gothic:wght@700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="logo" href="../index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 28.5h22" stroke="var(--line)" stroke-width="1.6" stroke-linecap="round"/><path d="M15.2 28 C14.4 20.5 11.6 13.6 5.8 8.2 C12.2 11.6 16 18.6 17 28Z" fill="var(--leaf)"/><path d="M16.4 28 C16.8 19.8 19.6 13 25.6 9 C21 13.6 18.8 20.4 18.4 28Z" fill="var(--leaf)"/><path d="M15.8 28 C15.2 20.4 15.6 12.6 17 4.8 C18.3 12.6 18.1 20.4 17.6 28Z" fill="var(--leaf)"/><path d="M21.6 28 C21.8 23.6 23 20.4 24.4 18" stroke="var(--leaf)" stroke-width="1.2" fill="none" stroke-linecap="round"/><circle cx="24.8" cy="16.4" r="2.6" fill="var(--sun)"/></svg>
+      the weed
+    </a>
+    <a class="button small" href="https://docs.google.com/forms/d/e/1FAIpQLSd4V7L7JFEnskQOpbKlRHCwiKqGPFUcnjzo59tYMj3PtOjkYA/viewform" target="_blank" rel="noopener">相談する</a>
+  </div>
+  <!-- タブ（ページの切り替えメニュー）。ページを増やすときはここに1行足します -->
+  <nav class="tabs" aria-label="ページの切り替え">
+    <div class="wrap tabs-row">
+      <a href="../index.html">トップ</a>
+      <a href="../soudan/index.html">困りごとの相談</a>
+      <a href="../ryokin.html">料金</a>
+      <a href="../business/index.html">法人の方へ</a>
+      <a href="../seed.html">the seed</a>
+      <a href="../flower.html">the flower</a>
+      <a href="../circle.html">サークル募集</a>
+      <a href="index.html" aria-current="page">コラム</a>
+      <a href="../about.html">私たちについて</a>
+    </div>
+  </nav>
+</header>
+<!--BODY-START-->
+<main>
+  <article class="article">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="index.html">コラム</a> ／ ものづくり・設計</p>
+      <h1>樹脂部品の設計は「金型」から考える。投影面積・抜き勾配・アンダーカットと、量産の不良（ヒケ・ソリ・バリなど）を設計段階で防ぐ方法を図解</h1>
+      <p class="column-meta"><time datetime="2026-12-05">2026年12月5日</time> ／ 千花</p>
+      <p class="lead">プラスチック（樹脂）の部品は、ほとんどが金型を使って何千個、何万個と作られる「量産品」です。量産では、1個だけうまく作れても意味がありません。毎回同じように、不良なく作れることが大切です。そのためには、図面を描く「製品設計」の段階から、金型と成形のことを考えておく必要があります。この記事では、樹脂部品の設計で押さえたいポイントを、図を使ってやさしくまとめます。</p>
+
+      <section class="article-section">
+        <h2>ひとことで言うと</h2>
+        <ul>
+          <li><strong>投影面積が大事：</strong>型を開く方向から見た部品の「影の面積」で、必要な成形機の大きさと、1個あたりのコストがほぼ決まります。</li>
+          <li><strong>抜き勾配とアンダーカット：</strong>部品を型から取り出せるように、壁には少し傾き（抜き勾配）をつけます。引っかかる形（アンダーカット）は、型を複雑で高くするので、できるだけ減らします。</li>
+          <li><strong>不良は設計で半分防げる：</strong>ヒケ、ソリ、ショート、バリ、ウェルドラインなどの不良は、成形の条件だけでは直しきれないことがよくあります。<strong>肉厚（にくあつ）をそろえ、全体のバランスを整える</strong>ことが、いちばんの予防です。</li>
+        </ul>
+        <p>前の記事「<a href="2026-11-08-kanagata.html">樹脂金型とプレス金型は何がちがう？</a>」で金型のしくみを紹介しました。今回は、その金型で作る<strong>製品の側</strong>をどう設計するか、のお話です。</p>
+      </section>
+
+      <section class="article-section">
+        <h2>投影面積が大事な理由</h2>
+        <p>射出成形では、溶けた樹脂を、とても強い圧力で金型の中に押しこみます。すると、樹脂が型を内側から押し広げようとします。型が開いてしまわないように、成形機は型を強い力でしめつけています。この力を<strong>型締力（かたじめりょく）</strong>と言います。</p>
+        <p>樹脂が型を押し広げる力は、<strong>型が開く方向から見た部品の面積</strong>に比例します。これが<strong>投影面積（とうえいめんせき）</strong>です。部品に上から光を当てたときに、下にできる影の面積をイメージしてください。</p>
+        <figure class="diagram svg-fig">
+          <svg viewBox="0 0 640 320" role="img" aria-labelledby="f1t">
+            <title id="f1t">型が開く方向から光を当てたとき、部品の下にできる影の面積が投影面積。型締力は投影面積と型の中の圧力のかけ算で決まる</title>
+            <g class="fg-muted" font-size="12.5"><text x="70" y="28">型が開く方向（ここから見る）</text></g>
+            <g class="s-arrow">
+              <path d="M100 38 V74 M94 66 L100 74 L106 66"/>
+              <path d="M180 38 V74 M174 66 L180 74 L186 66"/>
+              <path d="M260 38 V74 M254 66 L260 74 L266 66"/>
+            </g>
+            <!-- 部品（横から見た断面） -->
+            <path d="M80 92 H280 V156 H272 V100 H88 V156 H80 Z" class="s-resin" stroke="var(--ink)" stroke-width="1"/>
+            <g class="fg-text" font-size="12.5"><text x="180" y="132" text-anchor="middle">部品（横から見た形）</text></g>
+            <!-- 影 -->
+            <path d="M80 156 V204 M280 156 V204" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4"/>
+            <rect x="80" y="204" width="200" height="18" fill="var(--sun)" opacity="0.55" stroke="var(--sun)"/>
+            <g class="fg-text" font-size="13.5" font-weight="700" text-anchor="middle"><text x="180" y="248">投影面積（影の面積）</text></g>
+            <g class="fg-muted" font-size="11.5" text-anchor="middle"><text x="180" y="266">高さや深さは関係なく、「影の広さ」で決まる</text></g>
+            <!-- 式 -->
+            <rect x="340" y="40" width="280" height="250" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+            <g class="fg-text" font-size="14" font-weight="700"><text x="358" y="70">型締力 ＝ 投影面積 × 型の中の圧力</text></g>
+            <g class="fg-muted" font-size="12.5">
+              <text x="358" y="96">型の中の圧力は、ふつう</text>
+              <text x="358" y="114">1cm²あたり 約0.3〜0.5トン</text>
+            </g>
+            <line x1="358" y1="128" x2="602" y2="128" stroke="var(--line)"/>
+            <g class="fg-text" font-size="12.5">
+              <text x="358" y="152">例）10cm × 10cm の部品 ＝ 100cm²</text>
+              <text x="358" y="174">100cm² × 約0.4トン ＝ 約40トン</text>
+              <text x="358" y="196" font-weight="700">→ 余裕を見て 50〜60トンの成形機</text>
+            </g>
+            <line x1="358" y1="212" x2="602" y2="212" stroke="var(--line)"/>
+            <g class="fg-text" font-size="12.5">
+              <text x="358" y="236">同じ型で2個取りにすると、面積も2倍</text>
+              <text x="358" y="258" font-weight="700">→ 約80トン ＝ 100トン級の成形機に</text>
+            </g>
+          </svg>
+          <figcaption>図1　投影面積は「型が開く方向から見た影の面積」。数字はイメージをつかむための目安で、樹脂の種類や部品の薄さで変わります。</figcaption>
+        </figure>
+        <h3 class="sub-h">投影面積が大きいと、何が起きるか</h3>
+        <div class="type-grid">
+          <div class="type-card"><span class="type-tag">機械</span><h3>大きな成形機が必要</h3><p>型締力が足りないと、型がわずかに開いて、すき間から樹脂がはみ出します（後で出てくる「バリ」）。だから投影面積に合った大きさの成形機が必要です。</p></div>
+          <div class="type-card"><span class="type-tag">お金</span><h3>1個あたりが高くなる</h3><p>成形機は大きいほど、1時間あたりの使用料（チャージ）が高くなります。型も大きく重くなり、型の値段も上がります。</p></div>
+          <div class="type-card"><span class="type-tag">工場</span><h3>作れる所が限られる</h3><p>大きな成形機を持つ工場は少なくなります。頼める会社がしぼられ、価格や納期の相談がしにくくなります。</p></div>
+        </div>
+        <p>だから製品設計では、<strong>「どの向きに型を開くか」を最初に決め、その向きで見た面積をできるだけ小さくする</strong>ことを考えます。たとえば、平べったい部品を「立てて」型を開く向きにすると、影が小さくなることがあります。ただし向きを変えると、次に説明するアンダーカットが増えることもあるので、両方をくらべて決めます。また、<strong>薄くて流れる距離が長い部品</strong>は、型の中の圧力を高くしないと樹脂がすみずみまで届かないので、同じ面積でも大きな型締力が必要になります。</p>
+      </section>
+
+      <section class="article-section">
+        <h2>抜き勾配：型から「抜ける」ための傾き</h2>
+        <p>樹脂は冷えると縮み、型の内側（コア）にぎゅっと抱きつきます。壁がまっすぐ垂直だと、取り出すときに表面がこすれて傷がついたり、部品が変形したり、型から外れなくなったりします。そこで、壁にほんの少しの傾きをつけます。これが<strong>抜き勾配（ぬきこうばい）</strong>です。</p>
+        <figure class="diagram svg-fig">
+          <svg viewBox="0 0 640 320" role="img" aria-labelledby="f2t">
+            <title id="f2t">左は抜き勾配の図。壁を少し傾けると製品が型からこすれずに抜ける。右はアンダーカットの図。横に出たツメが型に引っかかるので、横に動く型（スライド）が必要になる</title>
+            <g class="fg-text" font-size="14" font-weight="700" text-anchor="middle">
+              <text x="170" y="28">抜き勾配</text>
+              <text x="475" y="28">アンダーカット</text>
+            </g>
+            <!-- 左：抜き勾配 -->
+            <path d="M94 262 L110 134 L230 134 L246 262 Z" class="s-move"/>
+            <path d="M80 262 L100 120 L240 120 L260 262 L246 262 L230 134 L110 134 L94 262 Z" class="s-resin" stroke="var(--ink)" stroke-width="1"/>
+            <g class="fg-text" font-size="12" text-anchor="middle"><text x="170" y="210">コア（型）</text></g>
+            <path d="M100 120 V262" class="s-pl"/>
+            <g class="fg-text" font-size="12" font-weight="700"><text x="16" y="200">傾き</text></g>
+            <g class="fg-muted" font-size="11.5"><text x="16" y="216">ふつう1〜2°</text></g>
+            <path d="M46 196 L90 196" class="s-leader"/>
+            <g class="s-arrow"><path d="M170 104 V56 M163 64 L170 56 L177 64"/></g>
+            <g class="fg-muted" font-size="12"><text x="182" y="80">製品を抜く方向</text></g>
+            <g class="fg-text" font-size="12" text-anchor="middle"><text x="170" y="290">傾きがあると、こすれずにスッと抜ける</text></g>
+            <!-- 右：アンダーカット -->
+            <path d="M440 110 H560 V262 H548 V122 H452 V262 H440 Z" class="s-resin" stroke="var(--ink)" stroke-width="1"/>
+            <path d="M440 170 L418 182 L418 196 L440 196 Z" class="s-resin" stroke="var(--ink)" stroke-width="1"/>
+            <circle cx="425" cy="189" r="17" fill="none" stroke="#c0392b" stroke-width="2"/>
+            <g font-size="12" font-weight="700" fill="#c0392b"><text x="346" y="138">ツメが型に</text><text x="346" y="154">引っかかる！</text></g>
+            <rect x="346" y="168" width="64" height="40" rx="4" class="s-move"/>
+            <g class="fg-text" font-size="11.5" text-anchor="middle"><text x="378" y="193">スライド</text></g>
+            <g class="s-arrow"><path d="M370 226 H330 M338 219 L330 226 L338 233"/></g>
+            <g class="fg-muted" font-size="11.5"><text x="336" y="248">横に逃げてから</text><text x="336" y="264">型が開く</text></g>
+            <g class="s-arrow"><path d="M500 100 V56 M493 64 L500 56 L507 64"/></g>
+            <g class="fg-muted" font-size="12"><text x="512" y="80">抜く方向</text></g>
+            <g class="fg-text" font-size="12" text-anchor="middle"><text x="475" y="290">横に動く型が必要 → 型が高く・大きくなる</text></g>
+          </svg>
+          <figcaption>図2　左：壁に少し傾きをつけると、型から抜けやすくなります（傾きは大げさに描いています）。右：抜く方向にまっすぐ抜けない形（アンダーカット）は、横に動く部品（スライド）を型に組みこむ必要があります。</figcaption>
+        </figure>
+        <ul>
+          <li><strong>目安は1〜2°：</strong>少なくとも0.5°ほどはつけます。深い部品ほど、大きめにすると安心です。</li>
+          <li><strong>シボ（表面の模様）があるときは大きく：</strong>模様の凹凸が引っかかるので、模様が深いほど勾配を増やします（深さ0.025mmごとに約1°足す、という目安がよく使われます）。</li>
+          <li><strong>寸法の決め方に注意：</strong>勾配をつけると、壁の上と下で寸法が少し変わります。図面で「どこの寸法か」をはっきり書いておくと、型を作る人が迷いません。</li>
+        </ul>
+      </section>
+
+      <section class="article-section">
+        <h2>アンダーカット：引っかかる形は、できるだけ減らす</h2>
+        <p><strong>アンダーカット</strong>とは、型を開く方向にまっすぐ抜けない形のことです。横穴、外側のツメ（スナップフィット）、内側のでっぱりなどが代表例です。作ることはできますが、型に<strong>スライド</strong>（横に動く型）や<strong>傾斜ピン</strong>（ななめに動いて逃げるピン）を組みこむ必要があり、次のような負担がかかります。</p>
+        <ul>
+          <li>型の値段が上がり、型も大きくなる（スライド1つで数十万円単位で上がることもあります）</li>
+          <li>動く部品が増えるので、故障やメンテナンスの手間が増える</li>
+          <li>スライドの合わせ目に線（パーティングライン）が出て、見た目に影響する</li>
+          <li>1回の成形にかかる時間（サイクル）が長くなることがある</li>
+        </ul>
+        <h3 class="sub-h">設計でアンダーカットをなくす工夫</h3>
+        <div class="type-grid">
+          <div class="type-card"><span class="type-tag">工夫1</span><h3>「窓」を開けて抜く</h3><p>ツメの真下（型を開く方向）に穴を開けておくと、その穴を通ってまっすぐ型が抜けるので、スライドがいらなくなります。見えない所のツメによく使われます。</p></div>
+          <div class="type-card"><span class="type-tag">工夫2</span><h3>型を開く向きを変える</h3><p>横穴を、型を開く方向に向けられないか考えます。ただし投影面積が変わるので、両方をくらべて決めます。</p></div>
+          <div class="type-card"><span class="type-tag">工夫3</span><h3>部品を分ける・形を変える</h3><p>1つの部品にすべてを入れようとせず、2つに分けたり、ツメをネジ止めや別の固定方法に変えたりすると、型がずっと簡単になることがあります。</p></div>
+        </div>
+        <p>ほんの小さなでっぱりなら、樹脂のやわらかさを使って型から無理に外す「無理抜き」ができる場合もあります。ただし樹脂の種類や形によっては割れや白い跡が出るので、型を作る人と相談して決めます。</p>
+      </section>
+
+      <section class="article-section">
+        <h2>量産で起きる不良は、製品設計で予防できる</h2>
+        <p>成形の不良は「成形条件（温度・圧力・速さなど）で直せばいい」と思われがちです。でも、<strong>形そのものに原因がある不良は、条件をどれだけいじっても直りきりません</strong>。しかも、量産が始まってから型を直すのは、時間もお金もかかります。だから図面の段階で手を打っておくことが大切です。</p>
+        <p>いちばん大事な考え方は、<strong>「肉厚をそろえる」→「全体のバランスを整える」</strong>の順番です。樹脂は厚い所ほどゆっくり冷えて大きく縮みます。厚い所と薄い所が混ざっていると、縮み方がばらばらになり、さまざまな不良のもとになります。</p>
+        <figure class="diagram svg-fig">
+          <svg viewBox="0 0 640 300" role="img" aria-labelledby="f3t">
+            <title id="f3t">左は厚い部分がある悪い例で、表面にヒケ、中にボイドができる。右は肉厚をそろえた良い例で、リブは肉厚の半分ほど、根元にRをつけている</title>
+            <g font-size="14" font-weight="700" text-anchor="middle">
+              <text x="170" y="40" fill="#c0392b">NG：厚い所がある</text>
+              <text x="475" y="40" class="fg-text">OK：厚みをそろえる</text>
+            </g>
+            <!-- NG -->
+            <path d="M40 100 H140 Q170 110 200 100 H300 V120 H200 V210 H140 V120 H40 Z" class="s-resin" stroke="var(--ink)" stroke-width="1"/>
+            <ellipse cx="170" cy="168" rx="11" ry="15" fill="var(--surface)" stroke="#c0392b" stroke-width="1.6"/>
+            <path d="M170 106 L236 74" class="s-leader"/>
+            <g font-size="12" font-weight="700" fill="#c0392b"><text x="238" y="72">ヒケ（表面のへこみ）</text></g>
+            <path d="M182 172 L236 186" class="s-leader"/>
+            <g font-size="12" font-weight="700" fill="#c0392b"><text x="238" y="190">ボイド（中の空洞）</text></g>
+            <g class="fg-muted" font-size="12" text-anchor="middle"><text x="170" y="246">厚い所はゆっくり冷えて大きく縮む</text><text x="170" y="264">→ 表がへこむ・中にすき間ができる</text></g>
+            <!-- OK -->
+            <path d="M345 100 H605 V120 H481 Q477 120 477 125 V210 H467 V125 Q467 120 463 120 H345 Z" class="s-resin" stroke="var(--ink)" stroke-width="1"/>
+            <g class="fg-text" font-size="11.5">
+              <text x="350" y="92">肉厚 t（どこも同じくらい）</text>
+              <text x="490" y="160">リブ：厚み 0.5〜0.6t</text>
+              <text x="490" y="178">高さ 3t くらいまで</text>
+              <text x="380" y="146">根元にR</text>
+            </g>
+            <path d="M428 142 L462 124" class="s-leader"/>
+            <g class="fg-muted" font-size="12" text-anchor="middle"><text x="475" y="246">厚くして強くするのではなく、</text><text x="475" y="264">薄い板＋リブで強くする</text></g>
+          </svg>
+          <figcaption>図3　左のように厚い所があると、ヒケやボイドが出ます。右のように中を抜いて（肉盗み）厚みをそろえ、強さはリブ（補強の板）で出すのが基本です。</figcaption>
+        </figure>
+
+        <h3 class="sub-h">厚みが原因で起きる不良</h3>
+        <div class="type-grid">
+          <div class="type-card"><span class="type-tag">表面がへこむ</span><h3>ヒケ</h3><p><strong>原因：</strong>厚い所が冷えるときに大きく縮み、表面が引っぱられてへこむ。リブやボス（ネジ用の筒）の真上に出やすい。<br><strong>設計での対処：</strong>肉厚をそろえる。厚い所は中を抜く（肉盗み）。リブは肉厚の50〜60%（見える面の裏なら40〜50%）に。ボスはリブでつなぎ、根元を太らせない。</p></div>
+          <div class="type-card"><span class="type-tag">中にすき間</span><h3>ボイド</h3><p><strong>原因：</strong>厚い所の表面が先に固まり、中が縮むときに引っぱられて空洞ができる。透明な部品では外から見え、強さも落ちる。<br><strong>設計での対処：</strong>ヒケと同じく、厚い所をなくす。どうしても厚い所は、ゲート（樹脂の入口）を厚い側に近づけて、圧力が届くようにする。</p></div>
+          <div class="type-card"><span class="type-tag">形がゆがむ</span><h3>ソリ（反り）</h3><p><strong>原因：</strong>場所によって縮み方がちがうと、部品がねじれたり反ったりする。厚みのちがい、冷え方のちがい、ガラス繊維入りの樹脂では繊維の向きでも起きる。<br><strong>設計での対処：</strong>肉厚をそろえたうえで、リブやボスを左右対称に近い配置にして<strong>全体のバランス</strong>を整える。長く平らな面はリブで支える。ゲート位置で樹脂の流れる向きをそろえる。</p></div>
+        </div>
+
+        <h3 class="sub-h">樹脂の流れ方が原因で起きる不良</h3>
+        <div class="type-grid">
+          <div class="type-card"><span class="type-tag">形が欠ける</span><h3>ショート（ショートショット）</h3><p><strong>原因：</strong>樹脂が端まで届く前に固まり、部品の一部が欠ける。薄くて流れる距離が長い所、ゲートから遠い所で起きやすい。<br><strong>設計での対処：</strong>薄すぎる所をつくらない。「流れる距離÷厚み」が大きくなりすぎないよう、ゲートの位置や数を考える。厚い所から薄い所へ流れるようにする。空気の逃げ道（ガスベント）を型に作れる形にする。</p></div>
+          <div class="type-card"><span class="type-tag">線が出る</span><h3>ウェルドライン</h3><p><strong>原因：</strong>穴のまわりなどで流れが分かれ、また合流した所に細い線ができる。見た目だけでなく、そこは強さも弱くなる。<br><strong>設計での対処：</strong>穴やすき間の位置を工夫し、合流する所が「見えない所」「力のかからない所」に来るようにゲート位置を決める。合流点の先に、樹脂を逃がす小さな突起（オーバーフロー）を付ける方法もある。</p></div>
+          <div class="type-card"><span class="type-tag">模様が出る</span><h3>フローマーク</h3><p><strong>原因：</strong>流れの先が冷えながら進み、波のような模様やしま模様が残る。厚みが急に変わる所や、ゲートの近くで出やすい。<br><strong>設計での対処：</strong>厚みを急に変えず、なだらかにつなぐ（差の3倍くらいの長さで変える）。ゲートを見える面から離す。</p></div>
+          <div class="type-card"><span class="type-tag">ひも状の跡</span><h3>ジェッティング</h3><p><strong>原因：</strong>ゲートから勢いよく飛び出した樹脂が、ひものように曲がりくねったまま固まる。<br><strong>設計での対処：</strong>ゲートの正面に壁やピンが来るようにして、樹脂がまず何かにぶつかってから広がるようにする。</p></div>
+        </div>
+
+        <figure class="diagram svg-fig">
+          <svg viewBox="0 0 640 270" role="img" aria-labelledby="f4t">
+            <title id="f4t">穴のある板で、ゲートから流れた樹脂が穴の反対側で合流し、ウェルドラインができる図。穴を端に寄せ、合流点の先にオーバーフローを付けると、ウェルドを短く目立たない所に集められる</title>
+            <g class="fg-text" font-size="13.5" font-weight="700" text-anchor="middle">
+              <text x="175" y="24">ウェルドラインのでき方</text>
+              <text x="475" y="24">設計での工夫</text>
+            </g>
+            <!-- 左 -->
+            <rect x="60" y="64" width="230" height="136" rx="6" class="s-resin" stroke="var(--ink)" stroke-width="1"/>
+            <circle cx="170" cy="132" r="24" fill="var(--surface)" stroke="var(--ink)" stroke-width="1"/>
+            <path d="M48 122 L60 132 L48 142 Z" class="s-mark"/>
+            <g class="fg-text" font-size="11.5"><text x="12" y="162">ゲート</text></g>
+            <g fill="none" stroke="var(--ink)" stroke-opacity="0.5" stroke-width="1.3" stroke-dasharray="4 4">
+              <path d="M95 72 Q115 132 95 192"/>
+              <path d="M130 70 Q150 98 160 108"/>
+              <path d="M130 194 Q150 166 160 156"/>
+            </g>
+            <line x1="194" y1="132" x2="290" y2="132" stroke="#c0392b" stroke-width="3"/>
+            <path d="M250 128 L262 58" class="s-leader"/>
+            <g font-size="11.5" font-weight="700" fill="#c0392b"><text x="196" y="52">ここで合流＝ウェルド</text></g>
+            <g class="fg-muted" font-size="11.5" text-anchor="middle"><text x="175" y="226">穴の反対側に、長い線と弱い所ができる</text></g>
+            <!-- 右 -->
+            <rect x="370" y="64" width="210" height="136" rx="6" class="s-resin" stroke="var(--ink)" stroke-width="1"/>
+            <circle cx="540" cy="132" r="20" fill="var(--surface)" stroke="var(--ink)" stroke-width="1"/>
+            <path d="M358 122 L370 132 L358 142 Z" class="s-mark"/>
+            <g class="fg-text" font-size="11.5"><text x="322" y="162">ゲート</text></g>
+            <line x1="560" y1="132" x2="580" y2="132" stroke="#c0392b" stroke-width="3"/>
+            <rect x="580" y="123" width="18" height="18" rx="2" class="s-resin" stroke="var(--ink)" stroke-width="1"/>
+            <path d="M589 122 L589 58" class="s-leader"/>
+            <g class="fg-text" font-size="11"><text x="460" y="52">オーバーフロー（あとで切る）</text></g>
+            <g class="fg-muted" font-size="11.5" text-anchor="middle"><text x="475" y="226">穴を端に寄せ、合流点を見えない所・</text><text x="475" y="244">力のかからない所へ。ウェルドは短く</text></g>
+          </svg>
+          <figcaption>図4　穴があると、流れが分かれて反対側で合流し、ウェルドラインができます。穴の位置とゲートの位置を一緒に考えると、線を短く、目立たない所に集められます。</figcaption>
+        </figure>
+
+        <h3 class="sub-h">型・圧力・材料が関係する不良</h3>
+        <div class="type-grid">
+          <div class="type-card"><span class="type-tag">はみ出す</span><h3>バリ</h3><p><strong>原因：</strong>型の合わせ目のすき間に樹脂がはみ出し、薄いひれのように固まる。型締力の不足（投影面積に対して成形機が小さい）や、流れやすい樹脂で起きやすい。<br><strong>設計での対処：</strong>投影面積から成形機の大きさを見積もっておく。パーティングライン（型の合わせ目）は、できるだけ平らで単純な形にする。合わせ目が見える面や手がふれる所に来ないようにする。</p></div>
+          <div class="type-card"><span class="type-tag">黒く焦げる</span><h3>ガス焼け</h3><p><strong>原因：</strong>型の中の空気が逃げられずに押しつぶされ、高温になって樹脂が焦げる。深いリブの先や、流れが最後に届く所で起きやすい。<br><strong>設計での対処：</strong>空気がたまる行き止まりの形を減らす。最後に樹脂が届く所を、型の合わせ目や分割できる部品の近くにして、空気の逃げ道を作りやすくする。</p></div>
+          <div class="type-card"><span class="type-tag">銀色のすじ</span><h3>銀条（シルバーストリーク）</h3><p><strong>原因：</strong>おもに樹脂の乾燥不足（水分）や、熱で出たガス。流れる向きに銀色のすじが出る。<br><strong>設計での対処：</strong>多くは成形の管理（よく乾かす・温度を上げすぎない）で防ぐ不良。設計では、ゲートや流れ道を細くしすぎず、樹脂に余計な熱（せん断）がかからない形にしておく。</p></div>
+          <div class="type-card"><span class="type-tag">割れる</span><h3>クラック（割れ）</h3><p><strong>原因：</strong>とがった角に力が集中する、成形でたまった力（残留応力）、取り出すときの無理な力、薬品や油、ネジのしめすぎなど。時間がたってから割れることもある。<br><strong>設計での対処：</strong>角には必ずRをつける。抜き勾配を十分にとる。ボスは外径を穴の約2倍にし、根元をリブで支える。ウェルドラインを力のかかる所に来させない。</p></div>
+        </div>
+      </section>
+
+      <section class="article-section">
+        <h2>設計で使える目安の数字</h2>
+        <p>よく使われる目安をまとめました。実際の値は、樹脂の種類や部品の大きさ、型を作る会社によって変わるので、早めに相談して決めるのがいちばんです。</p>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead><tr><th>項目</th><th>目安</th><th>ねらい</th></tr></thead>
+            <tbody>
+              <tr><th>肉厚</th><td>部品全体でできるだけ同じに。変えるときは差の3倍くらいの長さでなだらかに</td><td>ヒケ・ボイド・ソリ・フローマークを防ぐ</td></tr>
+              <tr><th>リブの厚み</th><td>肉厚の50〜60%（見える面の裏は40〜50%）</td><td>リブの真上のヒケを防ぐ</td></tr>
+              <tr><th>リブの高さ・間隔</th><td>高さは肉厚の3倍くらいまで、間隔は肉厚の2〜3倍以上</td><td>ショート・ガス焼け・型の冷やしにくさを防ぐ</td></tr>
+              <tr><th>角のR</th><td>内側は肉厚の半分以上、外側は「内側のR＋肉厚」</td><td>角の厚みがそろい、割れ・ヒケを防ぐ</td></tr>
+              <tr><th>リブ根元のR</th><td>肉厚の25〜50%くらい</td><td>大きすぎると根元が厚くなってヒケるので注意</td></tr>
+              <tr><th>抜き勾配</th><td>1〜2°（最低0.5°）、シボは深さ0.025mmごとに約1°足す</td><td>取り出すときの傷・変形を防ぐ</td></tr>
+              <tr><th>ボス</th><td>外径は穴の約2倍、根元はリブで支える</td><td>割れ・ヒケを防ぐ</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="article-section">
+        <h2>設計の進め方：この順番で考える</h2>
+        <ol class="flow">
+          <li><strong>① 型を開く向き</strong><span>投影面積とアンダーカットをくらべ、成形機の大きさも見積もる</span></li>
+          <li class="hit"><strong>② 肉厚をそろえる</strong><span>厚い所は肉盗み、強さはリブで</span></li>
+          <li><strong>③ 勾配・R・ボス</strong><span>抜けるか、割れないかを確認</span></li>
+          <li><strong>④ ゲート位置と流れ</strong><span>ウェルド・ソリの出る所を予想</span></li>
+          <li><strong>⑤ 全体のバランス調整</strong><span>型を作る人と図面を見直す</span></li>
+        </ol>
+        <p>④では、パソコンで樹脂の流れを予想する「流動解析（りゅうどうかいせき）」を使うと、ショートやウェルドライン、ソリが出そうな所を、型を作る前に確かめられます。そして⑤で、ヒケを直したらソリが出た、というような「あちらを立てればこちらが立たず」を、全体を見ながら整えていきます。<strong>型を作る会社や成形する工場の人と、図面の段階で一緒に見直す</strong>ことが、量産でのトラブルをいちばん減らす近道です。</p>
+      </section>
+
+      <section class="article-section">
+        <h2>まとめ</h2>
+        <p>樹脂部品は、図面を描いた時点で、成形のしやすさとコストの多くが決まります。<strong>投影面積を小さくし、抜き勾配をつけ、アンダーカットを減らす</strong>。そして量産の不良は、<strong>肉厚をそろえ、全体のバランスを整える</strong>ことで、設計の段階から予防できます。</p>
+        <p>私たち the weed は、製造業での設計開発の経験をもとに、樹脂部品の形の見直し、不良の原因さがし、金型を作る前の図面チェックなど、<strong>設計開発のお手伝い</strong>ができます。「ヒケがどうしても消えない」「型の見積もりが高すぎる気がする」「これから樹脂で作りたい物がある」といった相談も、お気軽にどうぞ。</p>
+        <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSd4V7L7JFEnskQOpbKlRHCwiKqGPFUcnjzo59tYMj3PtOjkYA/viewform" target="_blank" rel="noopener">設計開発の相談をする</a>
+        <p><a href="../business/index.html">法人の方向けのコンサルティングはこちら</a></p>
+        <p class="note">※ この記事の数字は、一般によく使われる目安です。樹脂の種類（PP、ABS、PC、ナイロン、ガラス繊維入りなど）や部品の形、成形機・金型によって適した値は変わります。実際の設計では、材料メーカーの資料や金型・成形の担当者と確認してください。</p>
+      </section>
+
+      <nav class="related" aria-label="コラム一覧へ">
+        <ul><li><a href="index.html">コラムの一覧にもどる</a></li><li><a href="2026-11-08-kanagata.html">樹脂金型とプレス金型は何がちがう？</a></li><li><a href="2026-12-04-sekkei-kaihatsu.html">選ばれる製品は「市場要求の120%」と「ニッチ」から生まれる</a></li></ul>
+      </nav>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© the weed ／ 窓口の電話番号は変わることがあります。最新の情報は各窓口の公式サイトでご確認ください。</p>
+  </div>
+</footer>
+<!--BODY-END-->
+</body>
+</html>
